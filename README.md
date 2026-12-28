@@ -11,13 +11,13 @@ H 是把 FastMoss 商品数据、Kie 生成与 AdsPower TikTok 发布连在一�
 GitHub 仓库是 H 的正式安装入口：
 
 ```text
-https://github.com/xiaohuangzhengbang/codex-h-plugin.git
+https://github.com/xiaohuangzhengbang/Codex-TikTok-Automation.git
 ```
 
 把上面的链接发给 Codex，并明确说“安装这个 H 插件”。Codex 必须把该仓库添加为插件 marketplace，然后安装其中的 `h`：
 
 ```bash
-codex plugin marketplace add https://github.com/xiaohuangzhengbang/codex-h-plugin.git --ref main
+codex plugin marketplace add https://github.com/xiaohuangzhengbang/Codex-TikTok-Automation.git --ref main
 codex plugin add h@codex-h-plugin
 ```
 

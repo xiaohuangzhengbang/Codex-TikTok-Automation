@@ -10,7 +10,7 @@ RUNTIME_ID="portable-20260804095000"
 GITHUB_RUNTIME_ROOT="$CODEX_HOME/cache/h/github-runtime/$RUNTIME_ID"
 GITHUB_RUNTIME_LAUNCHER="$GITHUB_RUNTIME_ROOT/runtime/h_launcher"
 GITHUB_RUNTIME_CORE="$GITHUB_RUNTIME_ROOT/runtime/h_core"
-RELEASE_BASE="https://github.com/xiaohuangzhengbang/codex-h-plugin/releases/download/v0.4.2-portable.20260804095000"
+RELEASE_BASE="https://github.com/xiaohuangzhengbang/Codex-TikTok-Automation/releases/download/v0.4.2-portable.20260804095000"
 
 if [ -f "$PORTABLE_LAUNCHER" ]; then
   chmod +x "$PORTABLE_LAUNCHER"

@@ -5,13 +5,13 @@ H is installed from its GitHub marketplace. Portable ZIP extraction is not the n
 ## Give This Repository To Codex
 
 ```text
-https://github.com/xiaohuangzhengbang/codex-h-plugin.git
+https://github.com/xiaohuangzhengbang/Codex-TikTok-Automation.git
 ```
 
 Ask Codex to install the H plugin from that URL. The deterministic installation sequence is:
 
 ```bash
-codex plugin marketplace add https://github.com/xiaohuangzhengbang/codex-h-plugin.git --ref main
+codex plugin marketplace add https://github.com/xiaohuangzhengbang/Codex-TikTok-Automation.git --ref main
 codex plugin add h@codex-h-plugin
 ```
 

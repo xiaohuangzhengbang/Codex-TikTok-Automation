@@ -543,7 +543,7 @@ def test_github_marketplace_install_contract():
     assert marketplace["name"] == "codex-h-plugin"
     assert entry["source"] == {
         "source": "url",
-        "url": "https://github.com/xiaohuangzhengbang/codex-h-plugin.git",
+        "url": "https://github.com/xiaohuangzhengbang/Codex-TikTok-Automation.git",
         "ref": "main",
     }
     assert entry["policy"]["installation"] == "INSTALLED_BY_DEFAULT"
@@ -553,7 +553,7 @@ def test_github_marketplace_install_contract():
     install = (PLUGIN_ROOT / "INSTALL.md").read_text(encoding="utf-8")
     for document in (agents, install):
         assert (
-            "plugin marketplace add https://github.com/xiaohuangzhengbang/codex-h-plugin.git --ref main"
+            "plugin marketplace add https://github.com/xiaohuangzhengbang/Codex-TikTok-Automation.git --ref main"
             in document
         )
         assert "plugin add h@codex-h-plugin" in document

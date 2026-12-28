@@ -9,7 +9,7 @@ When a user gives this repository URL and asks to install H, treat the repositor
 2. Add or refresh this Git marketplace:
 
    ```text
-   codex plugin marketplace add https://github.com/xiaohuangzhengbang/codex-h-plugin.git --ref main
+   codex plugin marketplace add https://github.com/xiaohuangzhengbang/Codex-TikTok-Automation.git --ref main
    ```
 
    If it already exists, use:

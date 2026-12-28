@@ -17,7 +17,7 @@ $RuntimeLauncher = Join-Path $RuntimeRoot "runtime\h_launcher.exe"
 $RuntimeCore = Join-Path $RuntimeRoot "runtime\h_core.exe"
 $RuntimeAsset = "H-Codex-Plugin-Windows-x64.zip"
 $RuntimePackageRoot = "H-Codex-Plugin-Windows-x64"
-$RuntimeUrl = "https://github.com/xiaohuangzhengbang/codex-h-plugin/releases/download/v0.4.2-portable.20260804095000/$RuntimeAsset"
+$RuntimeUrl = "https://github.com/xiaohuangzhengbang/Codex-TikTok-Automation/releases/download/v0.4.2-portable.20260804095000/$RuntimeAsset"
 $RuntimeSha256 = "afd5435f6f0940381b8fcb2c04e080ec961037b625823f25605dfc203c00bb89"
 
 function Test-HPython {
