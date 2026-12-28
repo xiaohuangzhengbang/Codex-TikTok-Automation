@@ -1,10 +1,33 @@
-# H Codex Plugin
+# H · TikTok 商品视频生成与预约发布
 
-H 是把 FastMoss 商品数据、Kie 生成与 AdsPower TikTok 发布连在一起的 Codex 插件，所有电脑统一为三个顶层入口：
+在 Codex 中按商品 PID 取回 FastMoss 标题和主图，用 Kie 生成图片或视频，再通过 AdsPower 检查 TikTok 商品挂载和预约时间。已有视频或排期表也能单独使用发布入口。
 
-1. PID：根据一个或多个 PID 从 FastMoss 取得商品主图和标题，再交给 AI 联合分析。
-2. 生成：内部只分批处理和单处理；整目录任务一次性进入同一个并发池。
-3. 发布：按原 PID 精确挂商品，并以 30 分钟倍数预约；生成完成后可直接发布本次结果。
+[安装 H](#从-github-安装) · [配置 Kie](#kie-key) · [配置 FastMoss](#fastmoss-key) · [下载排期模板](assets/adspower-schedule-template.xlsx)
+
+## 案例 · 给两款商品各排一条视频
+
+假设要在同一个账号的当地时间 10:30 发布收纳盒，11:00 发布折叠伞。最容易出错的是商品和视频配错。可以从下面任一步开始。
+
+| 已经有的材料 | 入口 | 下一步看什么 |
+| --- | --- | --- |
+| 两个商品 PID 和两张自摄图 | 1. PID | 按顺序逐一配对。图片决定画面，FastMoss 补充标题与挂车数据 |
+| 分类好的商品目录 | 2. 生成 | 批处理时每个 PID 单独生成。检查输出目录中的成片与对应商品 |
+| 已生成视频或 XLSX/CSV | 3. 发布 | 检查完整数字 PID、账号、时区和 30 分钟间隔，再决定是否预览 |
+
+![随仓库提供的发布计划模板中，预定时间、账号本地时区和 schedule 模式](docs/images/schedule.png)
+
+*模板工作表「发布计划」的局部预览。请换成未来时间，并用文本格式保留完整 PID。*
+
+若已在本地克隆仓库，进入仓库根目录运行 `./scripts/h_run.sh protocol publish-source`，Windows 使用 `scripts\h_run.cmd protocol publish-source`。下面是该命令返回的 `display_text`，查看菜单不会上传视频。
+
+```text
+请选择发布来源，回复编号即可：
+1. H 已生成的视频结果
+2. 普通视频文件夹
+3. 已有 XLSX/CSV 发布计划表
+```
+
+**费用和发布**　使用外部 API 可能消耗额度。只检查表格可用 `adspower validate`。`preview` 会上传并填写表单，正式发布需要明确输入 `FABU`。
 
 ## 从 GitHub 安装
 
@@ -53,11 +76,9 @@ codex plugin add h@codex-h-plugin
 
 ## 固定交互
 
-菜单由 `scripts/h_run.py` 的固定状态协议生成，技能只能逐字展示返回的 `display_text`，不能自行推荐、改写或遗漏选项。首屏始终是：
+菜单由 `scripts/h_run.py` 的固定状态协议生成，技能只能逐字展示返回的 `display_text`，不能自行推荐、改写或遗漏选项。运行 `start` 时会显示问候语和环境状态。`protocol mode` 单独返回的菜单如下。
 
 ```text
-哈喽小杨，你又开始工作啦，想不想小黄啊？
-
 请选择功能，回复编号即可：
 1. PID
 2. 生成
@@ -162,11 +183,11 @@ PID 与上传图片同时存在时，图片是唯一视觉依据，FastMoss 只�
 
 ## 生成后发布
 
-视频生成成功后，H 的下一步菜单会直接显示“发布本次生成的视频”。H 使用生成结果 JSON 中的 `output_root`，自动收集成功视频，不再要求重新找路径：
+下面的日期、账号和目录只是示例，使用前请按实际排期替换。视频生成成功后，H 的下一步菜单会直接显示“发布本次生成的视频”。H 使用生成结果 JSON 中的 `output_root`，自动收集成功视频，不再要求重新找路径：
 
 ```bash
 ./scripts/h_run.sh adspower plan --video-root "/path/to/H-result" \
-  --profile-no 27 --start-at "2026-08-04 10:30" --interval-minutes 30 \
+  --profile-no 27 --start-at "YYYY-MM-DD 10:30" --interval-minutes 30 \
   --caption-template "{pid}" --hashtags "#TikTokShop" --attach-pid
 ./scripts/h_run.sh adspower check --profile-no 27
 ./scripts/h_run.sh adspower preview
